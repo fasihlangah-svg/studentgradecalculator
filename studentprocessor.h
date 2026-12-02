@@ -40,9 +40,27 @@ static void splitStudents(
         } else {
             passing.push_back(student);
         }
-    }
+   }
 }
 
+        template <typename Container>
+    static void splitStudentsMove(
+        Container& students,
+        Container& failing
+    ) {
+        failing.clear();
+
+        auto it = students.begin();
+
+        while (it != students.end()) {
+            if (it->calculateAverage() < 5.0) {
+                failing.push_back(std::move(*it));
+                it = students.erase(it);
+            } else {
+                ++it;
+            }
+        }
+    }
     static void writeResults(
         const std::vector<Person>& passing,
         const std::vector<Person>& failing,
