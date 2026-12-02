@@ -53,22 +53,6 @@ void StudentProcessor::sortStudents(
         StudentProcessor::compareStudents
     );
 }
-void StudentProcessor::splitStudents(
-    const std::vector<Person>& students,
-    std::vector<Person>& passing,
-    std::vector<Person>& failing
-) {
-    passing.clear();
-    failing.clear();
-
-    for (const Person& student : students) {
-        if (student.calculateAverage() < 5.0) {
-            failing.push_back(student);
-        } else {
-            passing.push_back(student);
-        }
-    }
-}
 
 void StudentProcessor::writeResults(
     const std::vector<Person>& passing,
