@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <iterator>
 #include <utility>
+#include <type_traits>
 
 class StudentProcessor {
 public:
@@ -22,9 +23,19 @@ public:
         const std::string& filename
     );
 
-    static void sortStudents(
-        std::vector<Person>& students
-    );
+    template <typename Container>
+static void sortStudents(Container& students) {
+    if constexpr (std::is_same_v<Container, std::list<Person>>) {
+        students.sort(compareStudents);
+    } else {
+        std::sort(
+            students.begin(),
+            students.end(),
+            compareStudents
+        );
+    }
+}
+
 template <typename Container>
 static void splitStudents(
     const Container& students,

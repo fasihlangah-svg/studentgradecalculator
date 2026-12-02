@@ -44,16 +44,7 @@ bool StudentProcessor::readFromFile(
     return true;
 }
 
-void StudentProcessor::sortStudents(
-    std::vector<Person>& students
-) {
-    std::sort(
-        students.begin(),
-        students.end(),
-        StudentProcessor::compareStudents
-    );
-}
-
+       
 void StudentProcessor::writeResults(
     const std::vector<Person>& passing,
     const std::vector<Person>& failing,
