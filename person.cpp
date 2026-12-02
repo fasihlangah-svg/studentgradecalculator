@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <numeric>
+#include <utility>
 
 Person::Person()
     : name(""), surname(""), exam(0), finalGrade(0.0) {
@@ -35,6 +36,28 @@ Person& Person::operator=(const Person& other) {
         name = other.name;
         surname = other.surname;
         homework = other.homework;
+        exam = other.exam;
+        finalGrade = other.finalGrade;
+    }
+
+    return *this;
+}
+
+// Move constructor
+Person::Person(Person&& other) noexcept
+    : name(std::move(other.name)),
+      surname(std::move(other.surname)),
+      homework(std::move(other.homework)),
+      exam(other.exam),
+      finalGrade(other.finalGrade) {
+}
+
+// Move assignment operator
+Person& Person::operator=(Person&& other) noexcept {
+    if (this != &other) {
+        name = std::move(other.name);
+        surname = std::move(other.surname);
+        homework = std::move(other.homework);
         exam = other.exam;
         finalGrade = other.finalGrade;
     }

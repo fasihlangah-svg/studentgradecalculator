@@ -21,10 +21,14 @@ public:
            const std::vector<int>& hw,
            int e);
 
-    // Rule of Three
-    Person(const Person& other);
-    Person& operator=(const Person& other);
-    ~Person();
+  // Rule of Five
+Person(const Person& other);
+Person& operator=(const Person& other);
+
+Person(Person&& other) noexcept;
+Person& operator=(Person&& other) noexcept;
+
+~Person();
 
     double calculateAverage() const;
     double calculateMedian() const;
