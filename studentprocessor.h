@@ -72,34 +72,55 @@ static void splitStudents(
     passing.clear();
     failing.clear();
 
-    for (const Person& student : students) {
-        if (student.calculateAverage() < 5.0) {
-            failing.push_back(student);
-        } else {
-            passing.push_back(student);
+    auto isFailing = [](const Person& student) {
+        return student.calculateAverage() < 5.0;
+    };
+
+    std::copy_if(
+        students.begin(), students.end(),
+        std::back_inserter(failing),
+        isFailing
+    );
+
+    std::copy_if(
+        students.begin(), students.end(),
+        std::back_inserter(passing),
+        [&isFailing](const Person& student) {
+            return !isFailing(student);
         }
-   }
+    );
+}
+template <typename Container>
+static void splitStudentsMove(
+    Container& students,
+    Container& failing
+) {
+    failing.clear();
+
+    auto isFailing = [](const Person& student) {
+        return student.calculateAverage() < 5.0;
+    };
+
+    auto newEnd = std::remove_if(
+        students.begin(),
+        students.end(),
+        [&failing, &isFailing](Person& student) {
+            if (isFailing(student)) {
+                failing.push_back(std::move(student));
+                return true;
+            }
+            return false;
+        }
+    );
+
+    students.erase(newEnd, students.end());
+
+    if constexpr (std::is_same_v<Container, std::vector<Person>>) {
+        students.shrink_to_fit();
+    }
 }
 
-        template <typename Container>
-    static void splitStudentsMove(
-        Container& students,
-        Container& failing
-    ) {
-        failing.clear();
-
-        auto it = students.begin();
-
-        while (it != students.end()) {
-            if (it->calculateAverage() < 5.0) {
-                failing.push_back(std::move(*it));
-                it = students.erase(it);
-            } else {
-                ++it;
-            }
-        }
-    }
-    template <typename Container>
+template <typename Container>
 static void writeResults(
     const Container& passing,
     const Container& failing,
@@ -138,4 +159,3 @@ static void writeResults(
 }
 
 };
-

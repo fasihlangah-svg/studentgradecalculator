@@ -174,42 +174,48 @@ if (!students.empty()) {
    Container passing;
    Container failing;
 
-    try {
-       if (strategyChoice == 1) {
-    StudentProcessor::splitStudents(
-        students, passing, failing
-    );
-}
-else if (strategyChoice == 2) {
-    StudentProcessor::splitStudentsMove(
-        students, failing
-    );
+     try {
+        if (strategyChoice == 1) {
+            StudentProcessor::splitStudents(students, passing, failing);
 
-    passing = students;
-}
-else {
-    cout << "Invalid strategy choice.\n";
-    return 1;
-}
-        StudentProcessor::writeResults(
-            passing,
-            failing,
-            "passing_students.txt",
-            "failing_students.txt"
-        );
+            StudentProcessor::writeResults(
+                passing, failing,
+                "passing_students.txt",
+                "failing_students.txt"
+            );
 
-        cout << "\nResults saved successfully!\n";
-        cout << "Passing students: " << passing.size() << '\n';
+            cout << "\nResults saved successfully!\n";
+            cout << "Passing students: " << passing.size() << '\n';
+        }
+        else if (strategyChoice == 2) {
+            StudentProcessor::splitStudentsMove(students, failing);
+
+            StudentProcessor::writeResults(
+                students, failing,
+                "passing_students.txt",
+                "failing_students.txt"
+            );
+
+            cout << "\nResults saved successfully!\n";
+            cout << "Passing students: " << students.size() << '\n';
+        }
+        else {
+            cout << "Invalid strategy choice.\n";
+            return 1;
+        }
+
         cout << "Failing students: " << failing.size() << '\n';
     }
     catch (const exception& e) {
         cerr << "\nError: " << e.what() << '\n';
         return 1;
     }
-} else {
-    cout << "\nNo students to display.\n";
-}
-  return 0;
+    }
+    else {
+        cout << "\nNo students to display.\n";
+    }
+
+    return 0;
 }
 
 int main() {
