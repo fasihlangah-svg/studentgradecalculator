@@ -37,7 +37,8 @@ Person generateRandomStudent(int numberOfHomework) {
     int exam = gradeDistribution(generator);
     return Person(name, surname, homework, exam);
 }
-void displayResults(const vector<Person>& students) {
+template <typename Container>
+void displayResults(const Container& students) {
     cout << "\n";
     cout << left
          << setw(15) << "Name"
@@ -57,7 +58,8 @@ void displayResults(const vector<Person>& students) {
     }
     cout << "\n";
 }
-void enterStudents(vector<Person>& students) {
+template <typename Container>
+void enterStudents(Container& students) {
     int numberOfStudents;
     cout << "\nHow many students do you want to enter? ";
     cin >> numberOfStudents;
@@ -97,7 +99,8 @@ void enterStudents(vector<Person>& students) {
         );
     }
 }
-void generateStudents(vector<Person>& students) {
+template <typename Container>
+void generateStudents(Container& students) {
     int numberOfStudents;
     int numberOfHomework;
     cout << "\nHow many students? ";
@@ -116,7 +119,8 @@ void generateStudents(vector<Person>& students) {
     }
     cout << "\nRandom data generated successfully.\n";
 }
-bool readFromFile(vector<Person>& students) {
+template <typename Container>
+bool readFromFile(Container& students) {
     try {
         StudentProcessor::readFromFile(students, "students.txt");
         cout << "\nStudents loaded successfully.\n";
@@ -127,8 +131,11 @@ bool readFromFile(vector<Person>& students) {
         return false;
     }
 }
-int main() {
-    vector<Person> students;
+
+    
+template <typename Container>
+int runWithContainer() {
+    Container students;
     int choice;
     cout << "Student Final Grade Calculator\n";
     cout << "==============================\n";
@@ -156,14 +163,34 @@ int main() {
 if (!students.empty()) {
     displayResults(students);
 
-    vector<Person> passing;
-    vector<Person> failing;
+    int strategyChoice;
+
+    cout << "\nChoose splitting strategy:\n";
+    cout << "1. Copy students (keep original data)\n";
+    cout << "2. Move failing students (remove from original)\n";
+    cout << "Your choice: ";
+    cin >> strategyChoice;
+
+   Container passing;
+   Container failing;
 
     try {
-        StudentProcessor::splitStudents(
-            students, passing, failing
-        );
+       if (strategyChoice == 1) {
+    StudentProcessor::splitStudents(
+        students, passing, failing
+    );
+}
+else if (strategyChoice == 2) {
+    StudentProcessor::splitStudentsMove(
+        students, failing
+    );
 
+    passing = students;
+}
+else {
+    cout << "Invalid strategy choice.\n";
+    return 1;
+}
         StudentProcessor::writeResults(
             passing,
             failing,
@@ -182,6 +209,28 @@ if (!students.empty()) {
 } else {
     cout << "\nNo students to display.\n";
 }
-
   return 0;
+}
+
+int main() {
+    int containerChoice;
+
+    cout << "Choose container type:\n";
+    cout << "1. Vector\n";
+    cout << "2. List\n";
+    cout << "3. Deque\n";
+    cout << "Your choice: ";
+    cin >> containerChoice;
+
+    switch (containerChoice) {
+        case 1:
+            return runWithContainer<vector<Person>>();
+        case 2:
+            return runWithContainer<list<Person>>();
+        case 3:
+            return runWithContainer<deque<Person>>();
+        default:
+            cout << "Invalid container choice.\n";
+            return 1;
+    }
 }

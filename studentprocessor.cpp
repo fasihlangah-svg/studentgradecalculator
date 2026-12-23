@@ -1,4 +1,4 @@
-#include "studentprocessor.h"
+#include  "studentprocessor.h"
 
 #include <algorithm>
 #include <fstream>
@@ -13,67 +13,4 @@ bool StudentProcessor::compareStudents(
     }
 
     return a.getSurname() < b.getSurname();
-}
-
-bool StudentProcessor::readFromFile(
-    std::vector<Person>& students,
-    const std::string& filename
-) {
-    std::ifstream file(filename);
-
-    if (!file.is_open()) {
-        throw std::runtime_error(
-            "Could not open file: " + filename
-        );
-    }
-
-    students.clear();
-
-    Person student;
-
-    while (file >> student) {
-        students.push_back(student);
-    }
-
-    if (!file.eof()) {
-        throw std::runtime_error(
-            "Error reading file: " + filename
-        );
-    }
-
-    return true;
-}
-
-       
-void StudentProcessor::writeResults(
-    const std::vector<Person>& passing,
-    const std::vector<Person>& failing,
-    const std::string& passingFile,
-    const std::string& failingFile
-) {
-    std::ofstream passingOutput(passingFile);
-    if (!passingOutput.is_open()) {
-        throw std::runtime_error(
-            "Could not open passing-students output file: " + passingFile
-        );
-    }
-
-    std::ofstream failingOutput(failingFile);
-    if (!failingOutput.is_open()) {
-        throw std::runtime_error(
-            "Could not open failing-students output file: " + failingFile
-        );
-    }
-
-    for (const Person& student : passing) {
-        passingOutput << student << '\n';
-    }
-
-    for (const Person& student : failing) {
-        failingOutput << student << '\n';
-    }
-
-    if (!passingOutput || !failingOutput) {
-        throw std::runtime_error("Error writing student results to files.");
-    }
 }
